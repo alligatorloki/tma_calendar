@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html>
+    <head>
+        <title>On this day in TMA</title>
+    </head>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.2" />
     <body>
         <h1 style="text-align: center;"><b>On this day in the Magnus Archives:</b></h1>
@@ -104,8 +107,12 @@
         let date = form_to_date(month_input,day_input)
         let results = date_to_title(date)
         if(results.length == 0){
-            console.log("null")
-            blanks[0].innerHTML = "No statements were made today. :("
+            for (let i = 0; i < blanks.length; i++) {
+                const element = blanks[i];
+                element.innerHTML = "No statements were made today. :("
+                links[i].innerText = ""
+                
+            }
             
         }else{
             
