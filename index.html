@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.2" />
+    <body>
+        <h1 style="text-align: center;"><b>On this day in the Magnus Archives:</b></h1>
+        <!--<p id = 'demo'>Statement #<span id = "statement_number"></span>>, <span id = "summary"></span></p>-->
+        <p id = "statement_1"></p><a id = "link_1" target="_blank"></a>
+        <p id = "statement_2"></p><a id = "link_2" target="_blank"></a>
+        <p id = "statement_3"></p><a id = "link_3" target="_blank"></a>
+        <p id = "statement_4"></p><a id = "link_4" target="_blank"></a>
+        <p id = "statement_5"></p><a id = "link_5" target="_blank"></a>
+        
+            <form>
+                <label for="month">Month: </label><br>
+                    <select name = "month" id = "month">
+                        <option value="January">January</option>
+                        <option value="Feburary">Feburary</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select><br>
+                    <label for = "day">Day: </label><br>
+                    <input type="number" id="day" name="day" min="1" max="31" value=1>
+                    <div class = "wrapper">
+                        <input type = "button" onclick="update()" value = "Go!" class="button" > 
+                    </div>
+                </form>
+        
+        
+        
+        
+        
+
+
+    </body>
+    <script src="transcripts_script.js"></script> 
+    <script>
+    function date_to_title(date){
+        let episodes = [];
+        for (let index = 0; index < transcripts.length; index++) {
+            let reg_date = "-" + date
+            let episode_data = [];
+            const mag = transcripts[index];
+            const re = new RegExp(reg_date)
+            let is_date = re.test(mag.statement_date) 
+            if(is_date){
+                console.log("sucess")
+                const reg = new RegExp("Statement of " + mag.statement_of)
+                summary1 = mag.summary.replace(reg,"")
+                episode_data.push(mag.episode_title)
+                episode_data.push(mag.statement_date)
+                episode_data.push(mag.episode_number)
+                episode_data.push(mag.case_number)
+                episode_data.push(summary1.replace((/, r/)," r"))
+                episode_data.push(mag.statement_of)
+                episode_data.push(mag.acast_url)
+                console.log(episode_data)
+                episodes.push(episode_data)
+            }
+            
+        }
+        console.log(episodes)
+        return episodes
+    }
+    function form_to_date(month,day){
+        let months = ["January","Feburary","March","April","May","June","July","August","September","October","November","December"]
+        let month_num = months.indexOf(month) + 1
+        
+        if(String(month_num).length == 1){
+            month_num = "0" + month_num
+        }
+        real_day = String(day)
+        if(real_day.length == 1){
+            real_day = "0"+ real_day
+        }
+        console.log(month_num + "-" + real_day)
+        return month_num + "-" + real_day
+    }
+    console.log(transcripts[182])   
+    
+    let statement1 = document.getElementById("statement_1")
+    let statement2 = document.getElementById("statement_2")
+    let statement3 = document.getElementById("statement_3")
+    let statement4 = document.getElementById("statement_4")
+    let statement5 = document.getElementById("statement_5")
+    let link1 = document.getElementById("link_1")
+    let link2 = document.getElementById("link_2")
+    let link3 = document.getElementById("link_3")
+    let link4 = document.getElementById("link_4")
+    let link5 = document.getElementById("link_5")
+    let blanks = [statement1,statement2,statement3,statement4,statement5]
+    let links = [link1,link2,link3,link4,link5]
+    
+    function update(){
+        let month_input = document.getElementById("month").value
+        let day_input = document.getElementById("day").value
+        let date = form_to_date(month_input,day_input)
+        let results = date_to_title(date)
+        if(results.length == 0){
+            console.log("null")
+            blanks[0].innerHTML = "No statements were made today. :("
+            
+        }else{
+            
+            for (let i = 0; i < results.length; i++) {
+                const element = results[i];
+                const message = "On " + element[1] + ", " + element[5] + " made statement #" + element[3] + ", " + element[4]
+                console.log(message)
+                blanks[i].innerHTML = message
+                links[i].innerText = "Listen here!"
+                links[i].href = element[6]
+
+                
+                
+            }
+        }
+    }   
+        
+
+    </script>
+    <style>
+        .wrapper {
+            text-align: center;
+        }
+
+        .button {
+            border-radius: 25px;
+            margin: 0 auto;
+           
+            margin-top: 50px;
+            width: 150px;
+            height: 100px;
+            display: block;
+            
+            
+        }
+    </style>
+</html>
