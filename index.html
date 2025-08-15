@@ -109,7 +109,11 @@
         if(results.length == 0){
             for (let i = 0; i < blanks.length; i++) {
                 const element = blanks[i];
-                element.innerHTML = "No statements were made today. :("
+                if(element == statement1){
+                    element.innerHTML = "No statements were made today. :("
+                }else{
+                    element.innerHTML = ""
+                }
                 links[i].innerText = ""
                 
             }
